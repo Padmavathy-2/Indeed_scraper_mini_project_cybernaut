@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <title>Indeed Job Scraper</title>
+</head>
+
+<body>
+    <h1>Search Indeed Jobs</h1>
+    <form action="/scrape" method="POST">
+        <label>Job Positions (comma separated):</label>
+        <input type="text" name="positions" placeholder="Python Developer, Data Scientist" required>
+        <br><br>
+        <label>Location:</label>
+        <input type="text" name="location" placeholder="San Francisco" required>
+        <br><br>
+        <label>Country:</label>
+        <input type="text" name="country" value="US">
+        <br><br>
+        <button type="submit">Scrape Jobs</button>
+    </form>
+</body>
+
+</html>

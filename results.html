@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Job Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+    <h1>Scraped Job Results</h1>
+    <a href="/download/json">Download JSON</a> |
+    <a href="/download/excel">Download Excel</a>
+    <table border="1">
+        <tr>
+            <th>Title</th>
+            <th>Company</th>
+            <th>Location</th>
+            <th>Scraped At</th>
+        </tr>
+        {% for job in jobs %}
+        <tr>
+            <td>{{ job.get("title","N/A") }}</td>
+            <td>{{ job.get("company","N/A") }}</td>
+            <td>{{ job.get("location","N/A") }}</td>
+            <td>{{ job.get("scraped_at","N/A") }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+
+</html>
